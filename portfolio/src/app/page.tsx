@@ -335,9 +335,9 @@ export default function Home() {
                     >
                       {isAbstractExpanded ? "Hide Abstract" : "Read Full Abstract"} <ChevronRight size={16} className={`transform transition-transform ${isAbstractExpanded ? "rotate-90" : ""}`} />
                     </button>
-                    <a href="#" className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white hover:text-cyan-400 transition-colors">
-                      View Publication <ChevronRight size={16} />
-                    </a>
+                    <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-zinc-500">
+                      IEEE Proceedings (In Press)
+                    </span>
                   </div>
                 </div>
               </div>
