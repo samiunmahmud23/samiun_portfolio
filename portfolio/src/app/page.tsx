@@ -60,11 +60,11 @@ export default function Home() {
   const [selectedCertCategory, setSelectedCertCategory] = useState<string>("all");
 
   const travelImages = [
-    { src: "/travel5.jpg", title: "Golden Horizons", location: "Sylhet Valley", desc: "Vibrant mustard fields and rural serenity during sunrise." },
-    { src: "/travel3.jpg", title: "Mountain Trails", location: "Bandarban Hills", desc: "Mist-covered ridge trails and dynamic natural topography." },
-    { src: "/travel2.jpg", title: "Cultural Heritage", location: "Historic Sites", desc: "Timeless architectural monuments and historical storytelling." },
-    { src: "/travel1.jpg", title: "Urban Perspectives", location: "City Architecture", desc: "Geometric angles, night lights, and modern urban rhythm." },
-    { src: "/travel4.jpg", title: "Riverine Bangladesh", location: "Delta Estuary", desc: "Tranquil waterways and visual reflections at dusk." },
+    "/travel5.jpg",
+    "/travel3.jpg",
+    "/travel2.jpg",
+    "/travel1.jpg",
+    "/travel4.jpg",
   ];
 
   useEffect(() => {
@@ -328,26 +328,6 @@ export default function Home() {
                   <a href="https://www.instagram.com/samiun.mahmud/" target="_blank" rel="noopener noreferrer" title="Instagram Profile" className="p-3 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-full transition-all">
                     <FaInstagram size={20}/>
                   </a>
-                </div>
-              </div>
-
-              {/* Quick Stat Bar */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-zinc-800/80">
-                <div className="p-3 bg-zinc-900/40 border border-zinc-800/60 rounded-sm">
-                  <div className="text-2xl font-black text-white font-mono">1</div>
-                  <div className="text-xs text-zinc-400">IEEE Accepted Paper</div>
-                </div>
-                <div className="p-3 bg-zinc-900/40 border border-zinc-800/60 rounded-sm">
-                  <div className="text-2xl font-black text-white font-mono">5+</div>
-                  <div className="text-xs text-zinc-400">End-to-End Systems</div>
-                </div>
-                <div className="p-3 bg-zinc-900/40 border border-zinc-800/60 rounded-sm">
-                  <div className="text-2xl font-black text-cyan-400 font-mono">9</div>
-                  <div className="text-xs text-zinc-400">Certifications</div>
-                </div>
-                <div className="p-3 bg-zinc-900/40 border border-zinc-800/60 rounded-sm">
-                  <div className="text-2xl font-black text-white font-mono">21.6k+</div>
-                  <div className="text-xs text-zinc-400">Hours Audited Data</div>
                 </div>
               </div>
             </div>
@@ -1084,9 +1064,6 @@ export default function Home() {
             {/* Left Narrative */}
             <div className="lg:col-span-6 space-y-8">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3">
-                  <FaCameraRetro size={14} /> Visual Storytelling & Global Perspective
-                </div>
                 <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter">
                   Beyond <br/><span className="text-zinc-600">The Code.</span>
                 </h2>
@@ -1116,21 +1093,20 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Photo Thumbnails Selector */}
+              {/* Photo Thumbnails */}
               <div className="pt-4 border-t border-zinc-900">
-                <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider block mb-3">Explore Gallery Frames:</span>
                 <div className="flex gap-2">
                   {travelImages.map((img, idx) => (
                     <button
-                      key={img.src}
+                      key={img}
                       onClick={() => setCurrentTravelImage(idx)}
                       className={`relative w-14 h-14 rounded-sm overflow-hidden border-2 transition-all ${
                         currentTravelImage === idx ? "border-cyan-400 scale-105" : "border-zinc-800 opacity-60 hover:opacity-100"
                       }`}
                     >
                       <Image 
-                        src={img.src} 
-                        alt={img.title} 
+                        src={img} 
+                        alt="Cinematography and travel frame" 
                         fill 
                         className="object-cover"
                       />
@@ -1145,11 +1121,11 @@ export default function Home() {
               <div className="relative h-[560px] w-full overflow-hidden border border-zinc-800 rounded-sm group shadow-2xl bg-zinc-950">
                 {travelImages.map((img, index) => (
                   <div 
-                    key={img.src}
+                    key={img}
                     className={`absolute inset-0 bg-cover bg-center transition-all duration-1000 ${
                       currentTravelImage === index ? "opacity-100 scale-100" : "opacity-0 scale-105 pointer-events-none"
                     }`}
-                    style={{ backgroundImage: `url('${img.src}')` }}
+                    style={{ backgroundImage: `url('${img}')` }}
                   />
                 ))}
                 
@@ -1160,15 +1136,9 @@ export default function Home() {
                 <div className="absolute bottom-8 left-8 right-8 z-20">
                   <div className="flex justify-between items-end">
                     <div className="space-y-1">
-                      <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest">
-                        <FaMapMarkerAlt size={12} /> {travelImages[currentTravelImage].location}
-                      </div>
-                      <h4 className="text-2xl font-black text-white uppercase tracking-wider">
-                        {travelImages[currentTravelImage].title}
+                      <h4 className="text-xl font-black text-white uppercase tracking-wider flex items-center gap-2">
+                        <FaCameraRetro size={16} className="text-cyan-400" /> Cinematography & Fieldwork
                       </h4>
-                      <p className="text-xs text-zinc-300 max-w-sm">
-                        {travelImages[currentTravelImage].desc}
-                      </p>
                     </div>
 
                     {/* Dot Indicators */}
@@ -1189,8 +1159,8 @@ export default function Home() {
 
                 {/* Top Badge */}
                 <div className="absolute top-6 left-6 z-20 px-3 py-1 bg-black/60 backdrop-blur-md border border-zinc-700/80 rounded-full text-xs font-mono text-zinc-300 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                  Wanderlust · Frame {currentTravelImage + 1} of {travelImages.length}
+                  <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  Wanderlust
                 </div>
               </div>
             </div>
@@ -1241,7 +1211,7 @@ export default function Home() {
           </div>
 
           <p className="text-zinc-600 text-xs font-mono">
-            &copy; {new Date().getFullYear()} Md Samiun Mahmud. Built with Next.js, TypeScript & Tailwind CSS. Hosted on Vercel.
+            &copy; {new Date().getFullYear()} Md Samiun Mahmud. All rights reserved.
           </p>
         </div>
       </footer>
