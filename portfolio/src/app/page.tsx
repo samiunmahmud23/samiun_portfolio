@@ -91,10 +91,33 @@ export default function Home() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [mouseX, mouseY]);
 
-  // 9 Verified Professional Certifications
-  const certifications = [
+  // 10 Verified Professional Certifications
+  type Certification = {
+    id: number;
+    title: string;
+    issuer: string;
+    date: string;
+    category: string;
+    details: string;
+    skills: string[];
+    highlight: boolean;
+    verifyUrl?: string;
+  };
+
+  const certifications: Certification[] = [
     {
       id: 1,
+      title: "Claude Code in Action",
+      issuer: "Claude Academy",
+      date: "Nov 29, 2026",
+      category: "ai",
+      details: "Completed Claude Academy's practical course on Claude Code, covering agentic coding workflows, CLI orchestration, codebase reasoning, and AI-assisted software engineering.",
+      skills: ["Claude Code", "Agentic Coding", "AI Workflows", "CLI Automation"],
+      highlight: true,
+      verifyUrl: "https://academy.claude.com/verify/8721abfbecbcab819bd52f943b1bf190"
+    },
+    {
+      id: 2,
       title: "GenAI and Prompt Engineering",
       issuer: "Grameenphone Academy",
       date: "Sept 10, 2026",
@@ -104,7 +127,7 @@ export default function Home() {
       highlight: true
     },
     {
-      id: 2,
+      id: 3,
       title: "Google Cloud Productivity: Docs, Forms, Sheets & Slides",
       issuer: "Udemy",
       date: "Sept 2, 2026",
@@ -114,7 +137,7 @@ export default function Home() {
       highlight: false
     },
     {
-      id: 3,
+      id: 4,
       title: "Aspire Leaders Program",
       issuer: "Aspire Institute (Founded by Harvard Faculty)",
       date: "July 19, 2025",
@@ -124,7 +147,7 @@ export default function Home() {
       highlight: true
     },
     {
-      id: 4,
+      id: 5,
       title: "Career Launchpad",
       issuer: "Grameenphone Academy",
       date: "June 16, 2025",
@@ -134,7 +157,7 @@ export default function Home() {
       highlight: false
     },
     {
-      id: 5,
+      id: 6,
       title: "Aptitude Mastery",
       issuer: "Grameenphone Academy",
       date: "June 16, 2025",
@@ -144,7 +167,7 @@ export default function Home() {
       highlight: false
     },
     {
-      id: 6,
+      id: 7,
       title: "Corporate Presentation",
       issuer: "Grameenphone Academy",
       date: "June 16, 2025",
@@ -154,7 +177,7 @@ export default function Home() {
       highlight: false
     },
     {
-      id: 7,
+      id: 8,
       title: "Effective Communication",
       issuer: "Grameenphone Academy",
       date: "June 16, 2025",
@@ -164,7 +187,7 @@ export default function Home() {
       highlight: false
     },
     {
-      id: 8,
+      id: 9,
       title: "CV Crafting (Smart CV)",
       issuer: "Grameenphone Academy",
       date: "June 16, 2025",
@@ -174,7 +197,7 @@ export default function Home() {
       highlight: false
     },
     {
-      id: 9,
+      id: 10,
       title: "LinkedIn 101",
       issuer: "Grameenphone Academy",
       date: "June 16, 2025",
@@ -262,7 +285,7 @@ export default function Home() {
               <a onClick={() => setMobileMenuOpen(false)} href="#about" className="hover:text-cyan-400 py-1">About Me</a>
               <a onClick={() => setMobileMenuOpen(false)} href="#research" className="hover:text-cyan-400 py-1">Research & Publications</a>
               <a onClick={() => setMobileMenuOpen(false)} href="#skills" className="hover:text-cyan-400 py-1">Core Competencies</a>
-              <a onClick={() => setMobileMenuOpen(false)} href="#certifications" className="hover:text-cyan-400 py-1">Certifications (9)</a>
+              <a onClick={() => setMobileMenuOpen(false)} href="#certifications" className="hover:text-cyan-400 py-1">Certifications (10)</a>
               <a onClick={() => setMobileMenuOpen(false)} href="#creative" className="hover:text-cyan-400 py-1">Beyond The Code</a>
             </div>
           </div>
@@ -966,7 +989,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Certifications & Credentials Section (NEW - ALL 9 CERTIFICATIONS) */}
+      {/* Certifications & Credentials Section (ALL 10 CERTIFICATIONS) */}
       <section id="certifications" className="py-28 relative z-10 bg-zinc-950 border-t border-zinc-900">
         <div className="max-w-7xl mx-auto px-6">
           
@@ -976,14 +999,14 @@ export default function Home() {
                 <Award size={16} /> Verified Credentials & Professional Programs
               </div>
               <h2 className="text-3xl md:text-5xl font-black text-white tracking-tighter">
-                Certifications. <span className="text-zinc-600">(9 Verified)</span>
+                Certifications. <span className="text-zinc-600">(10 Verified)</span>
               </h2>
             </div>
             
             {/* Filter Pills */}
             <div className="flex flex-wrap gap-2 text-xs font-mono">
               {[
-                { id: "all", label: "All (9)" },
+                { id: "all", label: "All (10)" },
                 { id: "highlight", label: "Featured" },
                 { id: "ai", label: "GenAI & Tech" },
                 { id: "leadership", label: "Leadership" },
@@ -1005,52 +1028,70 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCerts.map((cert) => (
-              <div 
-                key={cert.id}
-                className={`p-7 bg-zinc-900/40 border rounded-sm transition-all flex flex-col justify-between group hover:-translate-y-1 ${
-                  cert.highlight 
-                    ? "border-cyan-500/40 bg-gradient-to-b from-cyan-950/20 to-zinc-900/40" 
-                    : "border-zinc-800 hover:border-zinc-700"
-                }`}
-              >
-                <div>
-                  <div className="flex justify-between items-start gap-2 mb-4">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-semibold flex items-center gap-1.5">
-                      <Building2 size={13} /> {cert.issuer}
-                    </span>
-                    <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1 shrink-0">
-                      <Calendar size={12} /> {cert.date}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors leading-snug">
-                    {cert.title}
-                  </h3>
-
-                  <p className="text-zinc-400 text-xs leading-relaxed mb-6">
-                    {cert.details}
-                  </p>
-                </div>
-
-                <div>
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {cert.skills.map(s => (
-                      <span key={s} className="text-[10px] font-mono text-zinc-400 bg-zinc-950 px-2 py-0.5 border border-zinc-800/80 rounded-xs">
-                        {s}
+            {filteredCerts.map((cert) => {
+              const isSpotlight = selectedCertCategory === "all" && cert.id === 1;
+              return (
+                <div 
+                  key={cert.id}
+                  className={`p-7 bg-zinc-900/40 border rounded-sm transition-all flex flex-col justify-between group hover:-translate-y-1 ${
+                    cert.highlight 
+                      ? "border-cyan-500/40 bg-gradient-to-b from-cyan-950/20 to-zinc-900/40" 
+                      : "border-zinc-800 hover:border-zinc-700"
+                  } ${isSpotlight ? "md:col-span-2 lg:col-span-3" : ""}`}
+                >
+                  <div>
+                    <div className="flex justify-between items-start gap-2 mb-4">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-semibold flex items-center gap-1.5">
+                        <Building2 size={13} /> {cert.issuer}
                       </span>
-                    ))}
+                      <span className="text-[11px] font-mono text-zinc-500 flex items-center gap-1 shrink-0">
+                        <Calendar size={12} /> {cert.date}
+                      </span>
+                    </div>
+
+                    <h3 className={`font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors leading-snug ${
+                      isSpotlight ? "text-2xl md:text-3xl" : "text-xl"
+                    }`}>
+                      {cert.title}
+                    </h3>
+
+                    <p className={`text-zinc-400 leading-relaxed mb-6 ${
+                      isSpotlight ? "text-sm max-w-3xl" : "text-xs"
+                    }`}>
+                      {cert.details}
+                    </p>
                   </div>
 
-                  <div className="pt-3 border-t border-zinc-800/70 flex items-center justify-between text-xs font-mono">
-                    <span className="text-zinc-500 flex items-center gap-1">
-                      <CheckCircle2 size={12} className="text-cyan-400" /> Verified Credential
-                    </span>
-                    <span className="text-zinc-400 text-[11px]">#{cert.id}</span>
+                  <div>
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {cert.skills.map(s => (
+                        <span key={s} className="text-[10px] font-mono text-zinc-400 bg-zinc-950 px-2 py-0.5 border border-zinc-800/80 rounded-xs">
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="pt-3 border-t border-zinc-800/70 flex items-center justify-between text-xs font-mono">
+                      {cert.verifyUrl ? (
+                        <a 
+                          href={cert.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 transition-colors"
+                        >
+                          <CheckCircle2 size={12} /> Verify Credential <ExternalLink size={11} />
+                        </a>
+                      ) : (
+                        <span className="text-zinc-500 flex items-center gap-1">
+                          <CheckCircle2 size={12} className="text-cyan-400" /> Verified Credential
+                        </span>
+                      )}
+                      <span className="text-zinc-400 text-[11px]">#{cert.id}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>
